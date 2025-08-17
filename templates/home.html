@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="hero">
+  <h1>Welcome to Plastic Waste Solutions</h1>
+  <p>Connecting plastic waste producers and recyclers in Kenya.</p>
+  <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+</header>
+<div class="content">
+  <p>This platform helps manage plastic waste through community recycling connections.</p>
+  <p><strong>How it works:</strong> Register → Choose your role → Start listing or collecting plastic waste!</p>
+</div>
+{% endblock %}

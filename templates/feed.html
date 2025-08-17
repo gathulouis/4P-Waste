@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Recent Recycling Activity</h2>
+<ul class="feed">
+  {% for item in feed %}
+  <li>
+    {% if item.type == 'new_listing' %}
+      ♻️ {{ item.user }} listed {{ item.data.type }} ({{ item.data.quantity }}kg)
+    {% elif item.type == 'interested' %}
+      📬 User {{ item.user }} showed interest in listing {{ item.data.listing_id }}
+    {% elif item.type == 'confirmed' %}
+      ✅ Listing {{ item.data.listing_id }} was confirmed
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

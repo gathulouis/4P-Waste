@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Your Profile</h2>
+<form method="post">
+  <input name="name" value="{{ user.name }}" required>
+  <input name="contact" value="{{ user.contact }}" required>
+  <button type="submit">Update Profile</button>
+</form>
+{% endblock %}

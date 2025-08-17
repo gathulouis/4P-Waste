@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Filtered Listings</h2>
+<table>
+  <tr><th>ID</th><th>Type</th><th>Qty</th><th>Price</th><th>Location</th></tr>
+  {% for l in listings %}
+  <tr>
+    <td>{{ l.id }}</td><td>{{ l.type }}</td><td>{{ l.quantity }}</td><td>{{ l.price }}</td><td>{{ l.location }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

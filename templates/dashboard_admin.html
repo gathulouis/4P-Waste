@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Admin Panel</h2>
+
+<h3>Users</h3>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Contact</th><th>Role</th><th>Action</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.contact }}</td><td>{{ u.role }}</td>
+    <td><a href="{{ url_for('delete_user', user_id=u.id) }}">Delete</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Listings</h3>
+<table>
+  <tr><th>ID</th><th>Producer ID</th><th>Type</th><th>Qty</th><th>Location</th><th>Action</th></tr>
+  {% for l in listings %}
+  <tr>
+    <td>{{ l.id }}</td><td>{{ l.user_id }}</td><td>{{ l.type }}</td><td>{{ l.quantity }}</td><td>{{ l.location }}</td>
+    <td><!-- Delete listing link removed to prevent routing error --></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

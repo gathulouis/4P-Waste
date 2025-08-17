@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Available Waste Listings</h2>
+<form method="get">
+  <input type="text" name="type" placeholder="Filter by type">
+  <input type="text" name="location" placeholder="Filter by location">
+  <button type="submit">Filter</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Type</th><th>Qty</th><th>Price</th><th>Location</th><th>Action</th></tr>
+  {% for l in listings %}
+  <tr>
+    <td>{{ l.id }}</td><td>{{ l.type }}</td><td>{{ l.quantity }}</td><td>{{ l.price }}</td><td>{{ l.location }}</td>
+    <td><a href="{{ url_for('interest', listing_id=l.id) }}">I’m Interested</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No listings available.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

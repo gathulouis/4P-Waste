@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="content">
+  <h2>Your Plastic Waste Listings</h2>
+
+  <a href="{{ url_for('add_listing') }}" class="btn">➕ Add New Listing</a>
+
+  {% if listings %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Quantity (kg)</th>
+        <th>Price</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for l in listings %}
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.type }}</td>
+        <td>{{ l.quantity }}</td>
+        <td>{{ l.price }}</td>
+        <td>{{ l.location }}</td>
+        <td>{{ l.status }}</td>
+        <td>
+          <a href="{{ url_for('edit_listing', list_id=l.id) }}">✏️ Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>You have no listings yet. Use the button above to add your first plastic waste post.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Pending Requests</h2>
+<table>
+  <tr><th>List ID</th><th>Type</th><th>Qty</th><th>Recycler ID</th><th>Action</th></tr>
+  {% for listing,tx in items %}
+  <tr>
+    <td>{{ listing.id }}</td><td>{{ listing.type }}</td><td>{{ listing.quantity }}</td>
+    <td>{{ tx.recycler_id }}</td>
+    <td>
+      {% if tx.status=='interested' %}
+        <a href="{{ url_for('confirm', tx_id=tx.id) }}" class="btn">Confirm</a>
+      {% else %}
+        <span class="badge confirmed">Confirmed</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

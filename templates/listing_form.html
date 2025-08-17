@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Add Listing</h2>
+<form method="post">
+  <input type="text" name="type" placeholder="Plastic Type" required>
+  <input type="number" step="any" name="quantity" placeholder="Quantity" required>
+  <input type="number" step="any" name="price" placeholder="Price" required>
+  <input type="text" name="location" placeholder="Location" required>
+  <button type="submit">Submit Listing</button>
+</form>
+{% endblock %}

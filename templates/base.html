@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>https://www.Plastic Waste Solutions.com</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a> |
+    {% if session.user_id %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+      <a href="{{ url_for('profile') }}">Profile</a> |
+      {% if session.role == 'producer' %}
+        <a href="{{ url_for('pending') }}">Pending</a> |
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a> |
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a> |
+      <a href="{{ url_for('register') }}">Register</a> |
+    {% endif %}
+    <a href="{{ url_for('contact') }}">Contact</a> |
+    <a href="{{ url_for('feed') }}">Activity Feed</a> |
+    <button id="toggle-theme" title="Toggle Theme">🌙</button>
+    
+  </nav>
+
+  <div class="content">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('toggle-theme');
+    themeBtn.onclick = () => {
+      document.body.classList.toggle('dark-mode');
+      themeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    };
+  </script>
+</body>
+</html>
